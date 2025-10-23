@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="Description" content="COMP2110 2025 Dashboard Application">
+  <base href="/">
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: auto;
+      background-color: black;
+      min-width: 100%;
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('src/components/Background.jpg');
+      background-size: cover;
+      filter: blur(30px);
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2; 
+      margin-left: 240px;
+      padding: 20px;
+    }
+
+    #sidebar {
+      position: fixed;
+      left: 0;
+      top: 73px;
+      width: 220px;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: start;;
+      padding-left: 15px;
+      z-index: 3;
+    }
+
+    #sidebar ul {
+      margin-top: 100px;
+      list-style: none;
+      padding: 0;
+      flex: 1;
+      display: flex;
+     flex-direction: column;
+     width: 100%;
+       gap: 220px;
+     justify-content: flex-start;
+    }
+
+    #sidebar li {
+      margin-bottom: 0;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    #sidebar li:hover {
+      color: grey;
+    }
+
+    title {
+      font-style: italic;
+    }
+  </style>
+
+  <title>COMP2110 Home Automation</title>
+</head>
+
+<body>
+  <div class="background"></div>
+
+  <div class="Header">COMP2110 Home Automation</div>
+  <div id="sidebar">
+    <ul>
+      <li>Overview</li>
+      <li>Temperature & Humidity</li>
+      <li>Shopping List</li>
+      <li>Weather Information</li>
+      <li>Create Sensor</li>
+    </ul>
+  </div>
+  <div class="content">
+    <comp2110-dashboard></comp2110-dashboard>
+  </div>
+
+  <script type="module" src="./src/comp2110-dashboard.js"></script>
+  <script type="module" src="./src/components/Shopping-List-Widget.js"></script>
+
+
+</body>
+
+</html>
